@@ -233,6 +233,7 @@ function bounds(f){
   var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), st = f.step || 1;
   return [Math.floor(lo / st) * st, Math.ceil(hi / st) * st];
 }
+var fExpanded = {};
 function renderFilters(){
   var st = fstate(), h = '';
   FILTERS.forEach(function(f){
@@ -251,7 +252,10 @@ function renderFilters(){
         h += '<div class="sw-toggles">' + keys.map(function(k){ return '<button type="button" data-act="fcolor" data-f="color" data-v="' + k + '" aria-pressed="' + (sel.indexOf(k) >= 0) + '"' + (counts[k] ? '' : ' class="zero"') +
           ' style="background:' + (CG_HEX[k] || '#ccc') + '" title="' + titleCase(k) + ' (' + (counts[k] || 0) + ')" aria-label="' + titleCase(k) + '"></button>'; }).join('') + '</div>';
       } else {
+        var longList = keys.length > 10 && !fExpanded[f.id];
+        if (longList) keys = keys.filter(function(k, i){ return i < 8 || sel.indexOf(k) >= 0; });
         keys.forEach(function(k){ h += '<label class="fopt' + (counts[k] ? '' : ' zero') + '"><input type="checkbox" data-act="fmulti" data-f="' + f.id + '" value="' + esc(k) + '"' + (sel.indexOf(k) >= 0 ? ' checked' : '') + '> ' + esc(lbl(f, k)) + '<em>' + (counts[k] || 0) + '</em></label>'; });
+        if (Object.keys(all).length > 10) h += '<button type="button" class="linkbtn" style="font-size:12px;margin-top:3px" data-act="fexpand" data-f="' + f.id + '">' + (fExpanded[f.id] ? 'Show fewer' : 'Show all ' + Object.keys(all).length) + '</button>';
       }
     } else if (f.type === 'range'){
       var b = bounds(f), cur = Array.isArray(v) ? v : b;
@@ -345,9 +349,13 @@ function renderResults(){
   if (!xs.length){ $('results').innerHTML = '<div class="empty">Nothing matches every filter. <button type="button" class="linkbtn" data-act="clearall">Clear all filters</button></div>'; return; }
   if (view === 'table') $('results').innerHTML = tableHTML(xs);
   else if (view === 'map') $('results').innerHTML = mapHTML(xs);
-  else $('results').innerHTML = '<div class="grid">' + xs.map(cardHTML).join('') + '</div>';
+  else { var lim = Math.min(xs.length, gridLimit);
+    $('results').innerHTML = '<div class="grid">' + xs.slice(0, lim).map(cardHTML).join('') + '</div>' +
+      (xs.length > lim ? '<div style="text-align:center;margin-top:16px"><button type="button" class="btn primary" data-act="more">Show ' + Math.min(GRID_STEP, xs.length - lim) + ' more <span style="opacity:.75">(' + (xs.length - lim) + ' left)</span></button></div>' : ''); }
   markSeen(xs);
 }
+var GRID_STEP = 36, gridLimit = GRID_STEP;
+CG.resetGridLimit = function(){ gridLimit = GRID_STEP; };
 var seenTimer = null;
 function markSeen(xs){
   clearTimeout(seenTimer);
@@ -434,7 +442,7 @@ CG.renderLibrary = renderLibrary; CG.renderResults = renderResults;
 /* ── library events ── */
 var reT = null;
 function rerender(){ refresh(); CG.renderAll(); }
-function rerenderLib(){ clearTimeout(reT); reT = setTimeout(function(){ renderChips(); renderFilters(); activeFilterPills(); renderResults(); CG.saveUI(); }, 60); }
+function rerenderLib(){ gridLimit = GRID_STEP; clearTimeout(reT); reT = setTimeout(function(){ renderChips(); renderFilters(); activeFilterPills(); renderResults(); CG.saveUI(); }, 60); }
 document.addEventListener('input', function(e){
   var t = e.target, a = t.getAttribute && t.getAttribute('data-act'), st = fstate();
   if (t.id === 'q'){ rerenderLib(); return; }
@@ -773,6 +781,8 @@ document.addEventListener('click', function(e){
     case 'fcolor': var st = fstate(), arr = Array.isArray(st.color) ? st.color : [], k = el.getAttribute('data-v'), j = arr.indexOf(k); if (j >= 0) arr.splice(j, 1); else arr.push(k); st.color = arr; rerenderLib(); break;
     case 'fclear': fstate()[el.getAttribute('data-f')] = null; rerenderLib(); break;
     case 'clearall': clearAll(); break;
+    case 'more': gridLimit += GRID_STEP; renderResults(); break;
+    case 'fexpand': fExpanded[el.getAttribute('data-f')] = !fExpanded[el.getAttribute('data-f')]; renderFilters(); break;
     case 'tsort': S.ui.sort[cat()] = el.getAttribute('data-sort'); CG.saveUI(); renderSortSel(); renderResults(); break;
     case 'cmpbtn': toggleCompare(id, (S.ui.compare[cat()] || []).indexOf(id) < 0); renderDetail(); break;
     case 'uncmp': toggleCompare(id, false); if (!$('cmpov').hidden){ if ((S.ui.compare[cat()] || []).length) openCompare(null, false); else closeCompare(); } break;

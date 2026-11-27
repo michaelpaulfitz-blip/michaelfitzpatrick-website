@@ -80,7 +80,7 @@ $('sectionnav').addEventListener('click', function(e){ if (e.target.closest('a')
 
 /* ── category switch ── */
 function setCat(c, push){
-  S.ui.cat = c === 'sofa' ? 'sofa' : 'sectional'; CG.saveUI();
+  S.ui.cat = c === 'sofa' ? 'sofa' : 'sectional'; CG.saveUI(); CG.resetGridLimit();
   [].forEach.call(document.querySelectorAll('[data-cat]'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-cat') === S.ui.cat); });
   if (push !== false){ var u = new URL(location.href); if (S.ui.cat === 'sofa') u.searchParams.set('cat', 'sofa'); else u.searchParams.delete('cat'); history.replaceState(history.state, '', u); }
   renderAll();

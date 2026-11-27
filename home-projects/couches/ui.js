@@ -83,7 +83,7 @@ function awardFor(id){
   return ps.map(function(p){ return AWARD[p.award] || p.award; });
 }
 var AWARD = { 'top-pick': 'Top pick', 'tidy-plush': 'Best tidy-plush', 'best-value': 'Best value', 'best-financing': 'Best financing', fastest: 'Fastest delivery',
-  'try-in-seattle': 'Try it in Seattle', splurge: 'Worth the splurge', budget: 'Budget pick', 'most-washable': 'Most washable' };
+  'try-in-seattle': 'Try it in Seattle', splurge: 'Worth the splurge', budget: 'Budget pick', 'most-washable': 'Most washable', 'store-crate': 'Best at Crate & Barrel' };
 CG.AWARD = AWARD;
 var BM_SVG = '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 

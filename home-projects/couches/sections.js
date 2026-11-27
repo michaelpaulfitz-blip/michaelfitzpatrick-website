@@ -389,6 +389,9 @@ window.addEventListener('popstate', route);
 (function boot(){
   var u = new URL(location.href);
   var qc = u.searchParams.get('cat'); if (qc === 'sofa' || qc === 'sectional') S.ui.cat = qc;
+  var st = u.searchParams.get('store');
+  if (st && CG.RET[st]){ ['sectional', 'sofa'].forEach(function(c){ S.ui.filters[c] = S.ui.filters[c] || {}; S.ui.filters[c].retailer = [st]; }); CG.saveUI();
+    setTimeout(function(){ var el = document.getElementById('library'); if (el) el.scrollIntoView(); }, 120); }
   renderWho(); renderBrief(); renderCare(); renderSources(); renderSync(); renderAll();
   var sy = u.searchParams.get('sync'); if (sy){ readSync(sy); u.searchParams.delete('sync'); history.replaceState({}, '', u); }
   route();

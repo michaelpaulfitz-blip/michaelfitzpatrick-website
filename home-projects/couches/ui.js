@@ -83,7 +83,7 @@ function awardFor(id){
   return ps.map(function(p){ return AWARD[p.award] || p.award; });
 }
 var AWARD = { 'top-pick': 'Top pick', 'tidy-plush': 'Best tidy-plush', 'best-value': 'Best value', 'best-financing': 'Best financing', fastest: 'Fastest delivery',
-  'try-in-seattle': 'Try it in Seattle', splurge: 'Worth the splurge', budget: 'Budget pick', 'most-washable': 'Most washable', 'store-crate': 'Best at Crate & Barrel' };
+  'try-in-seattle': 'Try it in Seattle', splurge: 'Worth the splurge', budget: 'Budget pick', 'most-washable': 'Most washable', 'store-crate': 'Best at Crate & Barrel', 'best-bed': 'Best bed' };
 CG.AWARD = AWARD;
 var BED_LBL = { queen: 'Queen', full: 'Full', twin: 'Twin', king: 'King', other: 'Other' };
 var MAT_LBL = { 'memory-foam': 'memory foam', 'gel-memory-foam': 'gel memory foam', innerspring: 'innerspring', hybrid: 'hybrid', 'air-over-coil': 'air over coil', latex: 'latex', foam: 'foam', unknown: 'mattress type unknown' };

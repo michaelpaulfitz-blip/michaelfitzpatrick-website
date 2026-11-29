@@ -85,6 +85,16 @@ function awardFor(id){
 var AWARD = { 'top-pick': 'Top pick', 'tidy-plush': 'Best tidy-plush', 'best-value': 'Best value', 'best-financing': 'Best financing', fastest: 'Fastest delivery',
   'try-in-seattle': 'Try it in Seattle', splurge: 'Worth the splurge', budget: 'Budget pick', 'most-washable': 'Most washable', 'store-crate': 'Best at Crate & Barrel' };
 CG.AWARD = AWARD;
+var BED_LBL = { queen: 'Queen', full: 'Full', twin: 'Twin', king: 'King', other: 'Other' };
+var MAT_LBL = { 'memory-foam': 'memory foam', 'gel-memory-foam': 'gel memory foam', innerspring: 'innerspring', hybrid: 'hybrid', 'air-over-coil': 'air over coil', latex: 'latex', foam: 'foam', unknown: 'mattress type unknown' };
+var BEDTYPE_LBL = { 'fold-out-mattress': 'pull-out', 'pull-out-trundle': 'pull-out trundle', 'pull-out-platform': 'pull-out platform' };
+function bedLine(x){
+  var b = x.sl; if (!b) return '';
+  return '<div class="line"><span class="tag good">' + esc((BED_LBL[b.mattressSize] || 'Bed') + ' ' + (BEDTYPE_LBL[b.type] || 'pull-out')) + '</span>' +
+    esc(MAT_LBL[b.mattressType] || '') + (b.mattressThicknessIn ? ' ' + b.mattressThicknessIn + ' in' : '') + (x.openDepth ? ' &middot; opens to ' + inch(x.openDepth) : '') +
+    (b.barFree ? ' <span class="tag good">Bar-free</span>' : '') + '</div><div class="line"><span class="pl">Bed</span>' + pips(x.bedComfort, b.bedComfortConfidence === 'low') + '</div>';
+}
+CG.bedLine = bedLine;
 var BM_SVG = '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 
 /* ── card (spec 5.5) ── */
@@ -112,6 +122,7 @@ function cardHTML(x){
     (c.category === 'sectional' && d.chaiseDepthIn ? ' &middot; chaise ' + inch(d.chaiseDepthIn) : '') + (x.depthClass ? ' <span class="tag">' + x.depthClass + '</span>' : '') + (x.unverDims ? verifyTag(c, 'dims') : '') + '</div>';
   var cm = c.comfort || {};
   h += '<div class="line"><span class="pl">Soft</span>' + pips(x.soft, cm.softnessConfidence === 'low') + ' <span class="pl" style="margin-left:6px">Tidy</span>' + pips(x.tidy, cm.tidyConfidence === 'low') + (x.felt != null ? ' <span class="tag carla" title="Softness you felt in person">felt ' + x.felt + '</span>' : '') + '</div>';
+  h += bedLine(x);
   h += '<div class="line">' + arrivalLine(x) + '</div>';
   h += '<div class="line">' + swatches(c, 8) + '</div>';
   var fl = flagsFor(x); if (fl) h += '<div class="flags">' + fl + '</div>';
@@ -143,6 +154,11 @@ var FILTERS = [
   { id: 'chaised', label: 'Chaise depth (in)', type: 'range', only: 'sectional', get: function(x){ return x.chaiseD; }, step: 1 },
   { id: 'soft', label: 'Softness', type: 'range', get: function(x){ return x.softUsed; }, step: .5, fixed: [1, 5] },
   { id: 'tidy', label: 'Tidy look, min', type: 'min', get: function(x){ return x.tidy; }, step: .5, fixed: [1, 5] },
+  { id: 'bedsize', label: 'Bed size', type: 'multi', only: 'sofa', vals: function(x){ return [x.bedSize || 'other']; }, lbl: BED_LBL },
+  { id: 'mattress', label: 'Mattress', type: 'multi', only: 'sofa', vals: function(x){ return [(x.sl || {}).mattressType || 'unknown']; }, lbl: { 'memory-foam': 'Memory foam', 'gel-memory-foam': 'Gel memory foam', innerspring: 'Innerspring', hybrid: 'Hybrid', 'air-over-coil': 'Air over coil', latex: 'Latex', foam: 'Foam', unknown: 'Unknown' } },
+  { id: 'bedmin', label: 'Bed comfort, min', type: 'min', only: 'sofa', get: function(x){ return x.bedComfort; }, step: .5, fixed: [1, 5] },
+  { id: 'opendepth', label: 'Open bed depth, max (in)', type: 'max', only: 'sofa', get: function(x){ return x.openDepth; }, step: 1 },
+  { id: 'barfree', label: 'Bar-free mechanism only', type: 'toggle', only: 'sofa', test: function(x){ return x.barFree; } },
   { id: 'cush', label: 'Seat cushions', type: 'multi', vals: function(x){ return [get(x.c, 'comfort.seatCushions') || 'unknown']; }, lbl: { loose: 'Loose', bench: 'Bench', attached: 'Attached', unknown: 'Unknown' } },
   { id: 'fill', label: 'Seat fill', type: 'multi', vals: function(x){ return [FILL[get(x.c, 'comfort.seatFill')] || 'unknown']; }, lbl: FILL_LBL },
   { id: 'family', label: 'Fabric family', type: 'multi', vals: function(x){ var t = {}; (x.c.colors || []).forEach(function(k){ if (k.family) t[k.family] = 1; }); return Object.keys(t); }, lbl: null },
@@ -182,6 +198,8 @@ var CHIPS = [
   { id: 'early', label: 'Arrives before target', test: function(x){ return x.arr.flag === 'early'; } },
   { id: 'zero', label: 'True 0%', test: function(x){ return x.zeroTerm > 0; } },
   { id: 'notdeep', label: 'Not too deep', test: function(x){ return x.notTooDeep; } },
+  { id: 'queen', label: 'Queen bed', show: function(){ return cat() === 'sofa'; }, test: function(x){ return x.queen; } },
+  { id: 'goodbed', label: 'Comfy bed', show: function(){ return cat() === 'sofa'; }, test: function(x){ return x.bedComfort != null && x.bedComfort >= 3.5; } },
   { id: 'wash', label: 'Washable covers', test: function(x){ return x.washable; } },
   { id: 'perf', label: 'Performance fabric', test: function(x){ return x.performance; } },
   { id: 'tryon', label: 'Try in Seattle', test: function(x){ return x.tryOn === 'confirmed' || x.tryOn === 'likely'; } },
@@ -324,6 +342,7 @@ var SORTS = [
   ['soon', 'Arrives soonest', function(x){ return x.arr.end ? x.arr.end.getTime() : null; }, 1],
   ['zterm', 'Longest 0% term', function(x){ return x.zeroTerm || null; }, -1],
   ['rev', 'Best reviewed', function(x){ return x.reviewScore; }, -1],
+  ['bed', 'Best bed (sleepers)', function(x){ return x.bedComfort; }, -1],
   ['new', 'Recently added', function(x){ return x.c.addedDate ? Date.parse(x.c.addedDate) : null; }, -1]
 ];
 function sortXs(xs, key){
@@ -343,7 +362,7 @@ CG.SORTS = SORTS; CG.sortXs = sortXs;
 function renderResults(){
   var xs = sortXs(applyAll(catItems()), S.ui.sort[cat()]), total = catItems().length, view = S.ui.view;
   $('rowcount').innerHTML = 'Showing <b>' + xs.length + '</b> of ' + total + ' ' + catWord(total);
-  $('libNote').textContent = cat() === 'sectional' ? 'Every sectional here can have its chaise on the right.' : 'Every sofa here is a single-piece three-seater with no leather.';
+  $('libNote').textContent = cat() === 'sectional' ? 'Every sectional here can have its chaise on the right.' : 'Every couch here is a three-seat pull-out sleeper with no leather.';
   [].forEach.call(document.querySelectorAll('[data-view]'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-view') === view); });
   if (!total){ $('results').innerHTML = '<div class="empty">Research is still coming in. Options will appear here as soon as they are added.</div>'; return; }
   if (!xs.length){ $('results').innerHTML = '<div class="empty">Nothing matches every filter. <button type="button" class="linkbtn" data-act="clearall">Clear all filters</button></div>'; return; }
@@ -375,6 +394,9 @@ function tableHTML(xs){
     ['sd', 'Seat D', function(x){ return inch(x.seatD); }, 'shallow'],
     ['sh', 'Seat H', function(x){ return inch(x.seatH); }],
     ['cd', 'Chaise D', function(x){ return x.c.category === 'sectional' ? inch(x.chaiseD) : ''; }],
+    ['bed', 'Bed', function(x){ return x.sl ? (BED_LBL[x.sl.mattressSize] || '') + ' ' + (MAT_LBL[x.sl.mattressType] || '') : ''; }],
+    ['bedc', 'Bed comfort', function(x){ return x.bedComfort; }, 'bed'],
+    ['open', 'Open D', function(x){ return x.openDepth ? inch(x.openDepth) : ''; }],
     ['soft', 'Soft', function(x){ return x.softUsed; }, 'soft'],
     ['tidy', 'Tidy', function(x){ return x.tidy; }, 'tidy'],
     ['cush', 'Seat cushions', function(x){ return get(x.c, 'comfort.seatCushions') || ''; }],
@@ -579,6 +601,20 @@ function renderDetail(){
     ['How it ages', esc(cm.aging || '')],
     ['Reviewers say', esc((get(c, 'reviews.firmness') || '').replace(/-/g, ' '))]
   ]) + '</div>';
+  /* 7b bed */
+  if (c.sleeper){ var sb = c.sleeper;
+    h += '<div class="dsec"><h4>The bed</h4>' + kv([
+      ['Type', esc((BED_LBL[sb.mattressSize] || '') + ' ' + (BEDTYPE_LBL[sb.type] || 'pull-out'))],
+      ['Mattress', esc(MAT_LBL[sb.mattressType] || '') + (sb.mattressThicknessIn ? ', ' + sb.mattressThicknessIn + ' in thick' : '') + verifyTag(c, 'sleeper.mattressType')],
+      ['Upgrade', sb.mattressUpgrade ? esc(sb.mattressUpgrade) : null],
+      ['Bed comfort', pips(sb.bedComfort, sb.bedComfortConfidence === 'low') + ' <span class="muted">(' + esc(sb.bedComfortConfidence || '?') + ' confidence)</span>'],
+      ['Why', esc(sb.bedEvidence || '')],
+      ['Bar-free', sb.barFree === true ? 'Yes' : sb.barFree === false ? 'No, a support bar may be felt' : null],
+      ['Sleeping surface', sb.sleepSurface && sb.sleepSurface.widthIn ? inch(sb.sleepSurface.widthIn) + ' by ' + inch(sb.sleepSurface.lengthIn) : null],
+      ['Depth when open', sb.openDepthIn ? inch(sb.openDepthIn) + ' from the wall' + verifyTag(c, 'sleeper.openDepthIn') : null],
+      ['Mattress removable', sb.mattressRemovable === true ? 'Yes' : sb.mattressRemovable === false ? 'No' : null],
+      ['Opening', sb.openingNote ? esc(sb.openingNote) : null]
+    ]) + (x.roomSet ? '<p class="caveat">Room check when open: ' + x.fitsOpen + '.</p>' : '<p class="caveat">Add the space in front of the sofa wall in <a href="#setup" data-act="close">settings</a> to check the open bed fits.</p>') + '</div>'; }
   /* 8 fabric */
   var f = c.fabric || {}, mt = c.materials || {};
   h += '<div class="dsec"><h4>Fabric and care</h4>' + kv([
@@ -639,8 +675,8 @@ var SOFT_LBL = ['', 'Firm', 'Medium-firm', 'Medium', 'Plush', 'Cloud'], TIDY_LBL
 CG.SOFT_LBL = SOFT_LBL; CG.TIDY_LBL = TIDY_LBL;
 function feltSel(id, f, who){ var v = CG.note(id, f); var h = '<label>' + who + ' <select data-act="felt" data-id="' + esc(id) + '" data-k="' + f + '"><option value="">?</option>';
   for (var i = 1; i <= 5; i += .5) h += '<option value="' + i + '"' + (v === i ? ' selected' : '') + '>' + i + '</option>'; return h + '</select></label>'; }
-var FIT_LBL = { comfort: 'Comfort match', tidy: 'Tidy look', price: 'Price', financing: 'Financing', timing: 'Arrival', depth: 'Depth', care: 'Easy care', tryability: 'Try or return', build: 'Build', style: 'MCM style' };
-var FIT_COL = ['#2b4c7e', '#4a6fa5', '#2f6b3f', '#5c9a6a', '#c8841e', '#a8466a', '#7c4fa8', '#2f7270', '#9a6b44', '#7a8090'];
+var FIT_LBL = { comfort: 'Comfort match', tidy: 'Tidy look', price: 'Price', financing: 'Financing', timing: 'Arrival', depth: 'Depth', care: 'Easy care', tryability: 'Try or return', build: 'Build', style: 'MCM style', bed: 'Bed comfort' };
+var FIT_COL = ['#2b4c7e', '#4a6fa5', '#2f6b3f', '#5c9a6a', '#c8841e', '#a8466a', '#7c4fa8', '#2f7270', '#9a6b44', '#7a8090', '#b3261e'];
 function fitBreakdown(x){
   var ps = x.fitParts || {}, keys = Object.keys(ps), tot = keys.reduce(function(a, k){ return a + ps[k].wt; }, 0) || 1;
   var bar = '<div class="fitbars">' + keys.map(function(k, i){ return '<i style="width:' + (ps[k].v * ps[k].wt / tot * 100) + '%;background:' + FIT_COL[i % FIT_COL.length] + '" title="' + FIT_LBL[k] + '"></i>'; }).join('') + '</div>';
@@ -712,6 +748,11 @@ function openCompare(ids, push){
       ['Tidy look', function(x){ return x.tidy; }, 1, function(x){ return pips(x.tidy); }], ['Seat / back', null, 0, function(x){ return esc((get(x.c, 'comfort.seatCushions') || '') + ' / ' + (get(x.c, 'comfort.backCushions') || '').replace(/-/g, ' ')); }],
       ['Fill', null, 0, function(x){ return esc((get(x.c, 'comfort.seatFill') || '').replace(/-/g, ' ')); }], ['Edges', null, 0, function(x){ return esc(get(x.c, 'comfort.edgeStyle') || ''); }],
       ['Reviewers say', null, 0, function(x){ return esc((get(x.c, 'reviews.firmness') || '').replace(/-/g, ' ')); }], ['Aging', null, 0, function(x){ return esc(get(x.c, 'comfort.aging') || ''); }]]],
+    ['The bed', [['Bed', null, 0, function(x){ return x.sl ? esc((BED_LBL[x.sl.mattressSize] || '') + ' ' + (BEDTYPE_LBL[x.sl.type] || '')) : ''; }],
+      ['Mattress', null, 0, function(x){ return x.sl ? esc((MAT_LBL[x.sl.mattressType] || '') + (x.sl.mattressThicknessIn ? ' ' + x.sl.mattressThicknessIn + ' in' : '')) : ''; }],
+      ['Bed comfort', function(x){ return x.bedComfort; }, 1, function(x){ return x.sl ? pips(x.bedComfort) : ''; }],
+      ['Bar-free', null, 0, function(x){ return x.sl ? (x.sl.barFree === true ? 'Yes' : x.sl.barFree === false ? 'No' : '?') : ''; }],
+      ['Open depth', function(x){ return x.openDepth; }, -1, function(x){ return x.openDepth ? inch(x.openDepth) : ''; }]]],
     ['Fabric and care', [['Families', null, 0, function(x){ var t = {}; (x.c.colors || []).forEach(function(k){ t[k.family] = 1; }); return esc(Object.keys(t).join(', ')); }],
       ['Performance', null, 0, function(x){ return x.performance ? 'Yes' : 'No'; }], ['Covers', null, 0, function(x){ return esc((get(x.c, 'fabric.removableCovers') || '?') + ', ' + (get(x.c, 'fabric.washableCovers') || '?')); }],
       ['Cleaning code', null, 0, function(x){ return esc(get(x.c, 'fabric.cleaningCode') || '?'); }], ['Easy-care score', function(x){ return x.clean; }, 1, function(x){ return x.clean.toFixed(1); }],

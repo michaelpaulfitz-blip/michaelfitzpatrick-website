@@ -42,12 +42,12 @@ function fmtRange(a, b){ if (!a || !b) return '?'; if (iso(a) === iso(b)) return
 var K = { notes: 'homeProjects.couches.v1.notes', settings: 'homeProjects.couches.v1.settings', ui: 'homeProjects.couches.v1.ui', who: 'homeProjects.couches.v1.who', lastExport: 'homeProjects.couches.v1.lastExport' };
 var DEF_WEIGHTS = {
   sectional: { comfort: 20, tidy: 15, price: 12, financing: 12, timing: 10, depth: 8, care: 8, tryability: 6, build: 5, style: 4 },
-  sofa:      { comfort: 12, tidy: 8,  price: 25, financing: 6,  timing: 10, depth: 6, care: 10, tryability: 8, build: 7, style: 8 }
+  sofa:      { comfort: 14, tidy: 6,  price: 20, financing: 5,  timing: 8,  depth: 5, care: 8,  tryability: 8, build: 6, style: 8, bed: 12 }
 };
 var DEF_SETTINGS = {
   comfortBlend: 0.75, orderDate: null, arrivalTarget: '2027-02-14', deadline: '2027-03-07', taxRatePct: 10.35, oldCouchResaleUsd: null,
   maxSeatDepthIn: 23, maxOverallDepthIn: 40,
-  rooms: { sectional: { maxWidthIn: null, maxChaiseIn: null, maxDepthIn: null, pathWidthIn: null }, sofa: { maxWidthIn: null, maxDepthIn: null, pathWidthIn: null } },
+  rooms: { sectional: { maxWidthIn: null, maxChaiseIn: null, maxDepthIn: null, pathWidthIn: null }, sofa: { maxWidthIn: null, maxDepthIn: null, pathWidthIn: null, openDepthIn: null } },
   budgets: { sectional: { targetUsd: null, ceilingUsd: null }, sofa: { targetUsd: null, ceilingUsd: null } },
   weights: JSON.parse(JSON.stringify(DEF_WEIGHTS)), mirrorLeftPhotos: true, introCardMonths: 21
 };
@@ -224,7 +224,11 @@ function derive(c, s){
   if (path == null) x.fitsPath = 'check';
   else if (d.boxed && (d.boxDims || []).length){ var bx = d.boxDims[0], dd = [bx.widthIn, bx.depthIn, bx.heightIn].filter(function(v){ return v != null; }).sort(function(a, b){ return a - b; }); x.fitsPath = dd.length >= 2 ? (dd[1] <= path ? 'yes' : 'no') : 'check'; }
   else { var lp = d.largestPiece || {}, cand = [lp.heightIn || x.seatH && d.overallHeightIn, lp.depthIn || x.depth, d.diagonalDepthIn].filter(function(v){ return v != null; }); x.fitsPath = cand.length ? (Math.min.apply(null, cand) <= path - 1 ? 'yes' : 'no') : 'check'; }
-  x.fitsRoom = [x.fitsWall, x.fitsChaise, x.fitsDepth, x.fitsPath].every(function(v){ return v === 'yes'; });
+  var sl = c.sleeper || null; x.sl = sl;
+  x.bedComfort = sl ? num(sl.bedComfort) : null; x.openDepth = sl ? num(sl.openDepthIn) : null;
+  x.bedSize = sl ? sl.mattressSize : null; x.queen = x.bedSize === 'queen' || x.bedSize === 'king'; x.barFree = sl ? sl.barFree === true : false;
+  x.fitsOpen = c.category === 'sofa' ? chk(x.openDepth, num(room.openDepthIn)) : 'yes';
+  x.fitsRoom = [x.fitsWall, x.fitsChaise, x.fitsDepth, x.fitsPath, x.fitsOpen].every(function(v){ return v === 'yes'; });
   x.roomSet = Object.keys(room).some(function(k){ return room[k] != null; });
 
   var cm = c.comfort || {};
@@ -281,6 +285,7 @@ function fitScore(x, s, pool){
   put('tryability', tr);
   put('build', x.buildKnown ? x.build / 5 : null);
   put('style', get(c, 'style.mcmFit') == null ? null : (get(c, 'style.mcmFit') - 1) / 4);
+  if (w.bed) put('bed', x.bedComfort == null ? null : (x.bedComfort - 1) / 4);
   var sum = 0; Object.keys(parts).forEach(function(k){ sum += parts[k].v * parts[k].wt; });
   x.fit = total ? Math.round(sum / total * 100) : null; x.fitParts = parts; x.fitConf = total ? known / total : 0;
 }

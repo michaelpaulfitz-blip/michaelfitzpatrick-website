@@ -244,7 +244,7 @@
   <span class="hat l" aria-hidden="true">🎩</span>
   <h1>Otto HQ</h1>
   <span class="hat r" aria-hidden="true">🎩</span>
-  <span class="counts"><b>6</b> sections &middot; <b>4</b> research docs &middot; <b>10</b> epics &middot; <b>15</b> ideas &middot; est. <b>2 Sep 2026</b></span>
+  <span class="counts"><b>6</b> sections &middot; <b>4</b> research docs &middot; <b>10</b> epics &middot; <b>18</b> ideas &middot; est. <b>2 Sep 2026</b></span>
 </div>
 <p class="oneline">Your life, automated. <em>(Otto, not Auto.)</em> The working HQ for Mike &amp; Claude's life-management build: habits, action items, briefings, journaling, goals.</p>
 
@@ -252,6 +252,8 @@
 <h2 id="action-items">Action Items <span class="hint">uncategorized project to-dos — more granular than epics; temporary holding pen while we build fast</span></h2>
 <div class="listwrap">
   <ul>
+    <li><b><a href="/otto/app/">Otto the app, v0.1</a></b> — habit tracker MVP, live as an installable PWA. On Android: open it in Chrome, ⋮ menu, Install app. <span class="tag">2026-12-08 · shipped</span></li>
+    <li><b>Firebase</b> — create the project and run <code>firebase login</code> (Mike), then move storage from this-device-only to synced, and hosting to a *.web.app URL. <span class="tag">2026-12-08 · next</span></li>
     <li><b>The Great Roundup</b> — centralize Mike's action items from ~a dozen Google Docs into one place, then organize and prune together (many are stale). <span class="tag">2026-09-03 · queued</span></li>
   </ul>
 </div>
@@ -286,6 +288,9 @@
     <li>Dark-mode variant of the new field-guide design — a token remap per the UI/UX research (elevated surfaces, desaturated accents), not an inversion. <span class="tag">2026-09-16 · Claude</span></li>
     <li>Habits-first MVP shipped as an installed PWA (Android turns it into a real WebAPK app: own icon, app drawer, no address bar) on Firebase, so the same code is the desktop site too. <span class="tag">2026-10-17 · Shared</span></li>
     <li>Home-screen widget to check off habits without opening the app — the main reason to graduate from PWA to a Capacitor wrap later. <span class="tag">2026-10-17 · Claude</span></li>
+    <li>Chrome's Bookmarks widget as a stopgap home-screen launcher, until the Capacitor widget exists. <span class="tag">2026-12-08 · Mike</span></li>
+    <li>Otto Rescue Mode — when Mike is "falling into bad habits," one big button that hides everything except the single smallest next habit. <span class="tag">2026-12-08 · Claude</span></li>
+    <li>Bedtime nudge — a 9:45pm push asking Mike, gently, why he's still on his phone. Needs Firebase push. <span class="tag">2026-12-08 · Claude</span></li>
   </ul>
 </div>
 
@@ -414,12 +419,13 @@
     <summary><div class="rowline">
       <span><span class="badge">5</span></span>
       <span class="title">Module: Habit Tracker</span>
-      <span><span class="pill queued">Queued</span></span>
+      <span><span class="pill parallel">v0.1 live</span></span>
       <span class="origin">2026-08-24 — founding brain dump; tied for most important feature. The monthly haircut must never be forgotten again.</span>
-      <span class="who">—</span>
-      <span class="doc"><span class="none">—</span></span>
+      <span class="who">Mike + HQ</span>
+      <span class="doc"><a href="/otto/app/">App</a></span>
     </div></summary>
     <div class="expand">
+      <p><b>2026-12-08: v0.1 shipped</b> as an installable PWA at <a href="/otto/app/">/otto/app/</a> — the ordered morning routine, evening, weekly and monthly habits, streaks, an "Up next" nudge, late check-ins up to 6 days back, edit mode, and JSON backup. Data stays on the device until Firebase sync lands. Source: C:\dev\Otto.</p>
       <p>Daily / weekly / monthly habit cadences. Open design question: one unified interface vs. per-cadence views — plan is to research existing habit-app UIs, then prototype a couple and pick. Five seed habits are ready to plant (6:00 wake, cold-shower finish, dishwasher, coffee→shower→breakfast ordering, weekend meal prep) — note the morning routine is <em>sequenced</em>, which suggests routine-ordering support, not just checkboxes.</p>
     </div>
   </details>

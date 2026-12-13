@@ -1,7 +1,7 @@
 // Backyard planting plan data (v2). Source of truth: home-and-personal-projects/backyard-plan-v2.json
 window.PLAN = {
  "version": "v2",
- "date": "2026-11-15",
+ "date": "2026-12-12",
  "pxPerFt": 18,
  "scaleNote": "Scale is ESTIMATED from the 10/11 sketch: it assumes the house is about 42 ft wide, which makes the backyard about 64 ft wide by 36 ft deep. Measure before marking anything.",
  "plants": [
@@ -14,14 +14,14 @@ window.PLAN = {
    "x": 240,
    "y": 650,
    "zone": "SW berm",
-   "nursery": "15-gal or B&B, 5–6 ft",
+   "nursery": "B&B, 7–8 ft (larger specimen)",
    "day": [
-    5.5,
-    2.5
+    7.5,
+    3
    ],
    "y7": [
-    9,
-    4
+    12,
+    4.5
    ],
    "mature": [
     17,
@@ -29,8 +29,8 @@ window.PLAN = {
    ],
    "why": "Mike's must-have. Dark green, upright, with layered sprays: the evergreen backbone of the SW berm.",
    "price": [
-    200,
-    400
+    350,
+    700
    ]
   },
   {
@@ -42,14 +42,14 @@ window.PLAN = {
    "x": 262,
    "y": 748,
    "zone": "SW berm",
-   "nursery": "15-gal or B&B, 4–5 ft (buy a different height than H1)",
+   "nursery": "B&B, 6–7 ft (buy a different height than H1)",
    "day": [
-    4.5,
-    2
+    6.5,
+    2.75
    ],
    "y7": [
-    8,
-    3.5
+    11,
+    4.5
    ],
    "mature": [
     16,
@@ -57,8 +57,8 @@ window.PLAN = {
    ],
    "why": "The second of the berm pair. Buy it about a foot shorter than H1 so the pair looks natural rather than matched.",
    "price": [
-    150,
-    300
+    300,
+    600
    ]
   },
   {
@@ -70,14 +70,14 @@ window.PLAN = {
    "x": 1170,
    "y": 560,
    "zone": "East bed, by the shed",
-   "nursery": "15-gal or B&B, 5–6 ft",
+   "nursery": "B&B, 7–8 ft (larger specimen)",
    "day": [
-    5.5,
-    2.5
+    7.5,
+    3
    ],
    "y7": [
-    9,
-    4
+    12,
+    4.5
    ],
    "mature": [
     17,
@@ -85,8 +85,8 @@ window.PLAN = {
    ],
    "why": "The third Hinoki. It repeats the SW pair across the yard (repetition in odd numbers) and softens the new shed corner.",
    "price": [
-    200,
-    400
+    350,
+    700
    ]
   },
   {
@@ -154,14 +154,14 @@ window.PLAN = {
    "x": 215,
    "y": 965,
    "zone": "SW corner",
-   "nursery": "15-gal or B&B, 6–8 ft",
+   "nursery": "B&B, ~10 ft (2–2.5 in caliper)",
    "day": [
-    7,
-    3
+    10,
+    4
    ],
    "y7": [
-    13,
-    8
+    16,
+    10
    ],
    "mature": [
     25,
@@ -169,8 +169,8 @@ window.PLAN = {
    ],
    "why": "A specimen tree with something to see in every season: camellia-like flowers in July, red-orange fall color, and peeling patchwork bark all winter. It grows slowly, so it won't swamp a small yard.",
    "price": [
-    200,
-    375
+    450,
+    900
    ]
   },
   {
@@ -182,14 +182,14 @@ window.PLAN = {
    "x": 476,
    "y": 995,
    "zone": "South fence",
-   "nursery": "15-gal multi-stem, 6–8 ft",
+   "nursery": "B&B multi-stem, 10–12 ft",
    "day": [
-    7,
-    4
+    11,
+    6
    ],
    "y7": [
-    15,
-    11
+    18,
+    12
    ],
    "mature": [
     22,
@@ -197,8 +197,8 @@ window.PLAN = {
    ],
    "why": "White blossoms in April, edible berries in June (for Carla), and blazing fall color. The multi-stem form looks natural from the patio.",
    "price": [
-    150,
-    275
+    350,
+    700
    ]
   },
   {
@@ -210,13 +210,13 @@ window.PLAN = {
    "x": 1168,
    "y": 1018,
    "zone": "SE corner",
-   "nursery": "Bare-root (Jan–Feb) or 5-gal, 5–6 ft",
+   "nursery": "2–3 yr tree, ~7 ft (5–7 gal or B&B)",
    "day": [
-    5.5,
-    2
+    7,
+    3
    ],
    "y7": [
-    11,
+    12,
     9
    ],
    "mature": [
@@ -225,8 +225,8 @@ window.PLAN = {
    ],
    "why": "A fruit tree for Carla, with spring blossom and good fall color. Keep it pruned to 10–12 ft so it doesn't shade the raised bed (see open questions).",
    "price": [
-    45,
-    90
+    80,
+    160
    ]
   },
   {
@@ -238,14 +238,14 @@ window.PLAN = {
    "x": 135,
    "y": 682,
    "zone": "SW berm, fence corner",
-   "nursery": "10–15 gal multi-stem, 5–6 ft",
+   "nursery": "B&B or 15-gal multi-stem, 7–8 ft",
    "day": [
-    5.5,
-    3
+    7.5,
+    4
    ],
    "y7": [
-    11,
-    9
+    13,
+    10
    ],
    "mature": [
     18,
@@ -253,20 +253,20 @@ window.PLAN = {
    ],
    "why": "Native and airy, with red-orange fall color. Its light canopy layers over the Hinokis rather than competing with them, which is the classic PNW woodland look.",
    "price": [
-    120,
-    220
+    200,
+    400
    ]
   },
   {
    "tag": "W1",
-   "id": "evergreen-clematis",
-   "name": "Evergreen Clematis",
-   "cultivar": "Clematis armandii",
+   "id": "star-jasmine",
+   "name": "Star Jasmine",
+   "cultivar": "Trachelospermum jasminoides",
    "qty": 1,
    "x": 96,
    "y": 470,
    "zone": "West side strip (on fence)",
-   "nursery": "2–5 gal on a stake",
+   "nursery": "2–5 gal on a trellis",
    "day": [
     3,
     1
@@ -279,7 +279,7 @@ window.PLAN = {
     20,
     12
    ],
-   "why": "The west strip is only about 2 ft wide, too narrow for a shrub. An evergreen vine trained on the fence makes a green wall there instead, with fragrant white flowers in March.",
+   "why": "Swapped in 12/12 for evergreen clematis, which is toxic to dogs. Star jasmine is ASPCA-listed non-toxic, evergreen, and fragrant in June–July. It suits the narrow west strip on a fence trellis; a very hard freeze can burn its leaves, so give it the most sheltered stretch.",
    "band": [
     [
      96,
@@ -814,7 +814,7 @@ window.PLAN = {
   }
  ],
  "costRange": [
-  2030.0,
-  3710
+  3050.0,
+  5810
  ]
 };

@@ -85,8 +85,8 @@
   </section>
 
   <section class="card" id="mockups">
-    <h2>Mockups: today → planting day → year 7</h2>
-    <p class="sub">AI-edited versions of our own May 2026 photos (OpenAI image model), with this plan drawn in. They show the look and feel, not exact measurements. The image model tends to render the Hinokis a bit like spruces, so trust the plan drawing for placement and the library photos for what the plants really look like.</p>
+    <h2>Mockups: today → berms → planting day → year 7</h2>
+    <p class="sub">AI-edited versions of our own May 2026 photos (OpenAI image model), with this plan drawn in. They show the look and feel, not exact measurements. The Dec 12 set adds a berms-only view (what the yard looks like right after the soil is moved) and assumes bigger trees on planting day. The image model tends to render the Hinokis a bit like spruces, so trust the plan drawing for placement and the library photos for what the plants really look like.</p>
     <div id="mockGrid"></div>
   </section>
 
@@ -127,7 +127,7 @@
         <li><span class="paint" style="background:#fff"></span><b>White</b> marking paint: berm outlines. Fill in a dotted inner ring where the peak goes.</li>
         <li><span class="paint" style="background:#e8862a"></span><b>Orange</b> dot + flag: tree trunk centers (T1–T4, H1–H3).</li>
         <li><span class="paint" style="background:#2f9e44"></span><b>Green</b> dot + flag: shrubs and berries (D, S, P, B, R).</li>
-        <li><span class="paint" style="background:#2b6cb0"></span><b>Blue</b> line: the raspberry trellis posts and the clematis trellis on the west fence.</li>
+        <li><span class="paint" style="background:#2b6cb0"></span><b>Blue</b> line: the raspberry trellis posts and the star jasmine trellis on the west fence.</li>
         <li>Write the tag (H1, T2…) on each flag so the crew can match plants to spots without you.</li>
         <li><b>Call 811 first</b> (free utility locate, about 2 business days). Their paint marks are standardized; ours shouldn't use red or yellow, so they don't get confused with utility lines.</li>
       </ol>
@@ -155,7 +155,7 @@
       <li><b>T3 vs. the raised bed.</b> The Asian pear sits just south of the veggie bed, so it will shade the bed somewhat in spring and fall. The options: keep it pruned to 10–12 ft (current plan), espalier it flat on the south fence, or swap the spot for a blueberry cluster.</li>
       <li><b>Carla's review.</b> She can swap anything. The tags make it easy to say "change T1 to a Kousa dogwood."</li>
       <li><b>Mockups:</b> planting-day and year-7 views from each photo angle, with berms included. Next step, once the image script is ready.</li>
-      <li><b>Toddler-safe by design:</b> I skipped Daphne, Pieris, rhododendrons, yew and hellebores (all toxic if chewed). Clematis and lavender are mild irritants at worst. Fruit pits and seeds shouldn't be eaten, which is standard fruit-tree advice.</li>
+      <li><b>Toddler-safe by design:</b> I skipped Daphne, Pieris, rhododendrons, yew and hellebores (all toxic if chewed). Lavender is mildly toxic to dogs (stomach upset), so that one is your call; the clematis was swapped for dog-safe star jasmine. Fruit pits and seeds shouldn't be eaten, which is standard fruit-tree advice.</li>
     </ul>
   </section>
 </main>
@@ -196,14 +196,19 @@ document.getElementById('bermRows').innerHTML = PLAN.berms.map(function(b){
     '<td class="sz">~' + b.lengthFt + ' × ' + b.widthFt + ' ft</td><td class="sz">' + esc(b.heightIn) + ' in</td><td class="sz">~' + b.cuyd + ' cu yd</td><td class="why">' + esc(b.notes) + '</td></tr>';
 }).join('');
 var MOCKS = [
-  { id:'south-view', title:'From the south fence, looking at the house', note:'SW berm with the Hinoki pair and vine maple (left), lavender row on the house wall, blueberries + rosemary on the patio edge, east bed with Hinoki H3 (right).' },
-  { id:'west-view', title:'From the SW corner, looking along the west fence', note:'The woodland berm up close: Hinokis H1/H2, dwarf Hinoki D1, vine maple, sword ferns, forest grass edge; clematis on the fence; lavender by the house.' },
-  { id:'southeast-view', title:'From the raised bed, looking northwest', note:'Raspberry trellis and strawberries by the raised bed, the east bed (Hinoki, heath, grasses, asters), and the SW berm in the distance.' }
+  { d:'2026-12-12', id:'sw-corner-wide', stages:['berms-only','planting-day','year-7'], title:'Southwest corner (wide): the berms in context', note:'One rolling berm runs along the south fence and wraps the corner into the west-fence woodland berm. Stewartia in the corner, serviceberry on the south fence, Hinokis and vine maple on the west berm.' },
+  { d:'2026-12-12', id:'sw-corner', stages:['berms-only','planting-day','year-7'], title:'Southwest corner, looking at the fence corner', note:'Same corner from further left: shows how the south-fence berm dips and rises before meeting the west berm.' },
+  { d:'2026-12-12', id:'south-fence', stages:['berms-only','planting-day','year-7'], title:'From the patio, looking at the south fence', note:'Asian pear past the raised bed, fan-trained blackberry, two blueberries, serviceberry and stewartia on the low south berm. The raised-bed end stays flat.' },
+  { d:'2026-12-12', id:'west-side', stages:['berms-only','planting-day','year-7'], title:'West side, looking toward the gate', note:'The woodland berm in the foreground with the Hinoki pair, vine maple, ferns and forest grass; the vine on the west fence; lavender along the house.' },
+  { d:'2026-11-16', id:'south-view', stages:['planting-day','year-7'], title:'From the south fence, looking at the house (Nov 16, smaller trees)', note:'SW berm with the Hinoki pair and vine maple (left), lavender row on the house wall, blueberries + rosemary on the patio edge, east bed with Hinoki H3 (right).' },
+  { d:'2026-11-16', id:'west-view', stages:['planting-day','year-7'], title:'From the SW corner, along the west fence (Nov 16, smaller trees)', note:'The woodland berm up close: Hinokis, dwarf Hinoki, vine maple, sword ferns, forest grass edge; vine on the fence; lavender by the house.' },
+  { d:'2026-11-16', id:'southeast-view', stages:['planting-day','year-7'], title:'From the raised bed, looking northwest (Nov 16, smaller trees)', note:'Raspberry trellis and strawberries by the raised bed, the east bed (Hinoki, heath, grasses, asters), and the SW berm in the distance.' }
 ];
-var M = '/home-projects/designs/mockups/backyard-2026-11-16-';
+var LABEL = { 'berms-only':'berms only', 'planting-day':'planting day', 'year-7':'year 7' };
 document.getElementById('mockGrid').innerHTML = MOCKS.map(function(m){
-  return '<h3>' + esc(m.title) + '</h3><a href="' + M + 'compare-' + m.id + '.jpg" target="_blank" rel="noopener"><img class="plan-img" loading="lazy" src="' + M + 'compare-' + m.id + '.jpg" alt="' + esc(m.title) + ': today, planting day, year 7"></a>' +
-    '<p class="hint">' + esc(m.note) + ' Full size: <a href="' + M + 'mockup-' + m.id + '-planting-day.jpg" target="_blank" rel="noopener">planting day</a> · <a href="' + M + 'mockup-' + m.id + '-year-7.jpg" target="_blank" rel="noopener">year 7</a></p>';
+  var M = '/home-projects/designs/mockups/backyard-' + m.d + '-';
+  return '<h3>' + esc(m.title) + '</h3><a href="' + M + 'compare-' + m.id + '.jpg" target="_blank" rel="noopener"><img class="plan-img" loading="lazy" src="' + M + 'compare-' + m.id + '.jpg" alt="' + esc(m.title) + ': today and ' + m.stages.map(function(s){ return LABEL[s]; }).join(', ') + '"></a>' +
+    '<p class="hint">' + esc(m.note) + ' Full size: ' + m.stages.map(function(s){ return '<a href="' + M + 'mockup-' + m.id + '-' + s + '.jpg" target="_blank" rel="noopener">' + LABEL[s] + '</a>'; }).join(' · ') + '</p>';
 }).join('');
 var hinokis = PLAN.plants.filter(function(p){ return p.id === 'hinoki-cypress'; }).length;
 var stats = [

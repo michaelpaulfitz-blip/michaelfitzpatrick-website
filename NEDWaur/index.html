@@ -639,6 +639,10 @@
 <tr><td class="num">2b</td><td><b>v0.2 LAN multiplayer</b></td><td>Host or join (LAN discovery or IP), colored wizards with name tags, bumping, Space shove with knockback</td><td><span class="tag done">Done</span></td></tr>
 <tr><td class="num">2c</td><td><b>v0.3 lava arena</b></td><td>Hex platform eaten by a snake, lava, HP and Warlock knockback, rounds and scores, Wizard (Fireball, Teleport) and Xenomorph (Claw, Pounce), test bots, works over LAN</td><td><span class="tag done">Done</span></td></tr>
 <tr><td class="num">3</td><td><b>Arena prototype (proposed first build)</b></td><td>v0.3 done (see 2c). Next: verify numbers against the Warlock dossier, shop between rounds, host settings screen</td><td><span class="tag doing">In progress</span></td></tr>
+<tr><td class="num">4a</td><td><b>v0.4a one-room fight</b></td><td>Wizard vs waves of 2 enemy types (rusher, caster) on an eroding hex room; enemies die to lava knockback too; win or die, then restart</td><td><span class="tag ">To do</span></td></tr>
+<tr><td class="num">4b</td><td><b>v0.4b the run</b></td><td>3 rooms in a row plus a tougher final room; exit portal after each clear; seeded runs</td><td><span class="tag ">To do</span></td></tr>
+<tr><td class="num">4c</td><td><b>v0.4c picks between rooms</b></td><td>Choose 1 of 3 upgrades (Warlock shop items and spell-changing cards); gold from kills</td><td><span class="tag ">To do</span></td></tr>
+<tr><td class="num">4d</td><td><b>v0.4d juice and run screen</b></td><td>Screen shake, hit-stop, damage numbers, lava splash; death screen with run stats</td><td><span class="tag ">To do</span></td></tr>
 <tr><td class="num">4</td><td><b>Forest prototype</b></td><td>Map, mobs, XP, arena triggers, return to forest</td><td><span class="tag ">To do</span></td></tr>
 <tr><td class="num">5</td><td><b>First characters</b></td><td>Two or three concepts built out end to end</td><td><span class="tag ">To do</span></td></tr>
 <tr><td class="num">6</td><td><b>LAN playtest</b></td><td>First real session with the clan</td><td><span class="tag ">To do</span></td></tr>
@@ -648,6 +652,7 @@
 <section class="card" id="tasks">
 <h2>Task board</h2>
 <div class="tbl-scroll"><table class="dt"><thead><tr><th>Task</th><th>Owner</th><th>Status</th><th>Notes</th></tr></thead><tbody>
+<tr><td>v0.4 roguelite slice: enemies, rooms, picks between rooms, death and restart</td><td>Claude</td><td><span class="tag ">To do</span></td><td>Starts after Steamworks signup. Steps 4a to 4d on the roadmap</td></tr>
 <tr><td>Create GitHub repo</td><td>Claude</td><td><span class="tag done">Done</span></td><td>Private repo <code>video-game-projects</code></td></tr>
 <tr><td>Warlock research dossier</td><td>Claude</td><td><span class="tag done">Done</span></td><td>Google Doc linked below</td></tr>
 <tr><td>Move portal to /NEDWaur</td><td>Claude</td><td><span class="tag done">Done</span></td><td>Old /video_game_projects and /nedwar redirect here</td></tr>
@@ -669,7 +674,7 @@
 <tr><td>Read and decide on the 20 proposed design principles</td><td>Mike</td><td><span class="tag ">To do</span></td><td>When there's time; no build work is blocked</td></tr>
 <tr><td>Register on Steamworks and pay the $100 app fee</td><td>Mike</td><td><span class="tag ">To do</span></td><td>Checklist: <code>docs/steam-setup.md</code>. Starts the ID check and the 30-day wait</td></tr>
 <tr><td>Juice pass: screen shake, hit-stop, damage numbers, lava splash</td><td>Claude</td><td><span class="tag ">To do</span></td><td>From the Claude Code + Steam workflow summary</td></tr>
-<tr><td>Pick an art direction (asset packs, own art, or disclosed AI art)</td><td>Mike</td><td><span class="tag ">To do</span></td><td>Needed before any Steam store page; AI art must be disclosed</td></tr>
+<tr><td>Pick an art direction (asset packs, own art, or disclosed AI art)</td><td>Mike</td><td><span class="tag done">Done</span></td><td>12/20: AI art, disclosed; human art later if it sells</td></tr>
 </tbody></table></div>
 </section>
 
@@ -693,6 +698,8 @@
 <tr><td class="num">2026-10-20</td><td>Arena: hex-tile platform eaten by a snake, outer ring first, spiraling inward</td><td>Mike&#x27;s call; deterministic order means the network only sends a tile count</td></tr>
 <tr><td class="num">2026-10-20</td><td>Duels: prototype both forest-keeps-running and everyone-watches; lean forest-keeps-running</td><td>Mike wants to feel both before choosing</td></tr>
 <tr><td class="num">2026-12-20</td><td>Start Steamworks onboarding now (Mike registers; Claude preps the rest)</td><td>Identity check (15 to 30 days) and the 30-day new-developer wait should not block a store page or Next Fest later</td></tr>
+<tr><td class="num">2026-12-20</td><td>Single-player roguelite comes first; LAN multiplayer stays in the same game and follows</td><td>A single-player roguelite sells without a full server, it&#x27;s the game Mike wants to play, and the host-runs-the-sim design means single-player costs no rework</td></tr>
+<tr><td class="num">2026-12-20</td><td>Art: AI-generated, disclosed on Steam; pay for human art only if early signs of success</td><td>Speed and cost; Mike accepts that some players will skip AI-art games</td></tr>
 </tbody></table></div>
 </section>
 
@@ -708,10 +715,11 @@
 <tr><td>Art direction: forest aesthetic and theme</td><td><span class="tag open">Open</span></td></tr>
 <tr><td>Who on the crew wants to build vs just play?</td><td><span class="tag open">Open</span></td></tr>
 <tr><td>Steam launch? Research (10/21): $7.99 list with launch discount, premium plus earnable cosmetics, no loot boxes, Next Fest mid-2027. Decide after the January LAN</td><td><span class="tag open">Open</span></td></tr>
-<tr><td>Roguelite pivot: single-player roguelite plus LAN multiplayer in one game? Claude: yes, with the January LAN staying on the PvP arena</td><td><span class="tag open">Open</span></td></tr>
+<tr><td>Roguelite pivot: decided 12/20, single-player roguelite first, multiplayer after</td><td><span class="tag done">Decided</span></td></tr>
 <tr><td>What happens to the forest phase? Options: keep it as the multiplayer world, or fold it into the roguelite run map</td><td><span class="tag open">Open</span></td></tr>
 <tr><td>How RPG vs action? Claude suggests real-time, cooldown-based Warlock-style casting with slower, readable enemies (build depth over reflexes)</td><td><span class="tag open">Open</span></td></tr>
-<tr><td>Steamworks: register as an individual or an LLC?</td><td><span class="tag open">Open</span></td></tr>
+<tr><td>Steamworks: individual or LLC? Claude: individual now, LLC later only if money gets real (12/20)</td><td><span class="tag open">Open</span></td></tr>
+<tr><td>Is the January LAN still a target, now that single-player comes first? The v0.3 PvP arena is playable as-is</td><td><span class="tag open">Open</span></td></tr>
 </tbody></table></div>
 </section>
 
